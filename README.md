@@ -10,6 +10,21 @@
 
 ---
 
+## 0. 成品工具包下载（夸克网盘）
+
+懒得自己编译内核模块与逐个下载组件的同学，可直接下载已在本机实测通过的完整成品包（永久有效、无提取码）：
+
+- **夸克网盘直链**：https://pan.quark.cn/s/fef27a1d845a
+- **内含文件（共 15 项，均已去敏感信息）**：
+  - `ghostlock54`（已内嵌修复版 `kernelsu.ko` 的加载器）
+  - `kernelsu.11.stripped.ko`（Android Clang 11.0.2 编译 + `sucompat` 5.4 修复版）
+  - `RerootOneTap.apk`、`reroot.sh`、`Reroot.sh`、`01-reroot.sh`（手机端脱机一键恢复）
+  - `NeoZygisk-v2.4-289-release.zip`、`Vector-v2.2-3120-Release.zip`
+  - `CorePatch-4.9.apk`、`Hail-v1.11.0.apk`、`HMA-V3.8.3.r520.9605640-release.apk`
+  - `VivoRecentsClean-v1.0.2.apk`、`vivo-theme-helper-24.2.8.0-r1.apk`、`Theme_24.2.8.0_Original.apk`（SHA-256 `08783456...`）、`CokoTools-2.0.apk`
+
+---
+
 ## 1. 目标设备与环境信息
 
 | 项目 | 实测值 |
