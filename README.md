@@ -208,6 +208,7 @@ adb shell 'su -c "/data/adb/modules/zygisk_vector/cli status"'
 - **X (Twitter)**：[@lilyco42_42](https://x.com/lilyco42_42)
 - **微信 (WeChat)**：`lilyco42`
 - **Telegram**：[@Goth_DongHaitang](https://t.me/Goth_DongHaitang)
+- **Discord**：[discord.gg/jkZSVqbCJ](https://discord.gg/jkZSVqbCJ)
 
 ---
 
