@@ -186,6 +186,10 @@ adb shell 'su -c "/data/adb/modules/zygisk_vector/cli status"'
 如有技术交流、适配反馈或问题讨论，欢迎联系：
 
 - **QQ**：`1957374829`
+- **QQ 群**：
+  - Lilyco 开发交流群：`1007404002`
+  - Lilyco 粉丝群 3：`1025622267`
+  - Lilyco 卫戍协议群 2：`1105522922`
 - **X (Twitter)**：[@lilyco42_42](https://x.com/lilyco42_42)
 - **微信 (WeChat)**：`lilyco42`
 - **Telegram**：[@Goth_DongHaitang](https://t.me/Goth_DongHaitang)
