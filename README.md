@@ -6,7 +6,7 @@
 - **修复 5.4 内核 `su` 崩溃**：定位并修复 `sucompat.c` 将 `execve` 转换为 `execveat(O_PATH fd, "", AT_EMPTY_PATH)` 导致的 `HARD_RESET/PS_HOLD` 内核崩溃。
 - **脱机手机端一键重获 Root**：通过本机 `127.0.0.1:5555` ADB + Termux + `Termux:Widget` / `Termux:Boot` / 桌面一键图标实现无电脑自恢复。
 - **Zygisk + Xposed 全框架**：在 Late-Load LKM 模式下通过 `ksud soft-reboot` 成功拉起 **NeoZygisk v2.4 + Vector v2.2 (LSPosed)**，实测 `VectorZygiskBridge` 注入 `system_server` 成功。
-- **OriginOS 3 全功能模块套件**：CorePatch 4.9、隐藏应用列表 HMA、雹 Hail、OriginOS 后台精简、`vivo主题增强`（匹配原版 `vivo主题 24.2.8.0` 30 项 Hook 实测全部生效）、CokoTools、GKD。
+- **OriginOS 3 全功能模块套件**：CorePatch 4.9、隐藏应用列表 HMA、雹 Hail、OriginOS 后台精简、`vivo主题增强`（匹配原版 `vivo主题 24.2.8.0` 30 项 Hook 实测全部生效）、CokoTools、GKD、TelemetryCleaner。
 
 ---
 
@@ -161,6 +161,20 @@ adb shell 'su -c "/data/adb/modules/zygisk_vector/cli status"'
 | **vivo 主题增强** | `24.2.8.0-r1` (`io.github.escosis.vivothemehelper`) | `com.bbk.theme/0` | 本地 `.itz`/`.ttf`/`mp4` 导入导出、去开屏与广告、客户端试用/会员判断增强 |
 | **CokoTools** | `2.0` (`com.yorick.cokotools`) | Root 应用 | vivo / OriginOS 专用系统调优工具箱 |
 | **GKD** | `v1.13.2` (`li.songe.gkd`) | 无障碍/Root | 开屏广告与弹窗自动跳过 |
+| **TelemetryCleaner** | `v1.7` (`com.eynnzerr.telemetrycleaner`) | Shizuku / Root | 清理系统遥测与跟踪组件（需 Shizuku/Dhizuku 或 KernelSU Root 授权） |
+
+### TelemetryCleaner 附件
+
+仓库内已附用户提供的 `TelemetryCleaner v1.7` APK：[apks/TelemetryCleaner-v1.7.apk](apks/TelemetryCleaner-v1.7.apk)
+
+- 包名：`com.eynnzerr.telemetrycleaner`，versionCode `10`，minSdk 28，targetSdk 37
+- SHA-256：`04eefc57c6c13f1d6bcbe93d3d0b7ab0131dab7cdede052682cdc02448e3c287`
+- 授权方式：安装后授予 Shizuku（`moe.shizuku.privileged.api`）或 KernelSU `su` Root 权限；首次运行按应用内提示连接即可。
+
+```bash
+adb install -r apks/TelemetryCleaner-v1.7.apk
+# 已 root 的 KernelSU 环境可在管理器内把 Root 权限授予 com.eynnzerr.telemetrycleaner
+```
 
 ### 关于 `vivo主题增强` 宿主要求（重要）
 - OriginOS 3 出厂自带的 `com.bbk.theme` 版本为 `9.8.6.6`，而 `vivo主题增强 24.2.8.0-r1` 会精确校验宿主 **`24.2.8.0` (`100024280`)** 的 7 个 DEX 哈希（原版 APK SHA-256：`08783456dc1da09af021bc6bb14fcb90d8a499e13e6e56ddb59b40c10a65918f`）。
@@ -212,4 +226,4 @@ adb shell 'su -c "/data/adb/modules/zygisk_vector/cli status"'
 
 ---
 
-> **免责声明**：本仓库仅记录个人自有设备上的 Android 内核模块调试、CFI 兼容与系统定制技术研究过程，不含任何受版权保护的第三方闭源 APK 或私有密钥。请仅在个人自有设备与合法合规场景下测试使用。
+> **免责声明**：本仓库仅记录个人自有设备上的 Android 内核模块调试、CFI 兼容与系统定制技术研究过程，除用户自行提供的 `TelemetryCleaner-v1.7.apk` 外，不含任何受版权保护的第三方闭源 APK 或私有密钥。请仅在个人自有设备与合法合规场景下测试使用。
